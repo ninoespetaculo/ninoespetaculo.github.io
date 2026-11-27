@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>Nino e as memórias de um Viajante</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: terno e convidativo, como uma história contada para quem decide patrocinar
+   IDEA: um fio de lã colorido que costura a página de ponta a ponta
+   PICTURE: o logo do Nino atravessado pelo fio; um fio vivo que se desenha na lateral conforme a rolagem
+   COLOUR and TYPE: papel creme pontilhado, tinta marrom, vinho e verde-água do sistema do Nino; Fraunces, Literata e Caveat
+   LAYOUT: bandas largas, conversa guiada no meio, cotas sem valores e contato ao final */
+:root{color-scheme:light;
+--bg:light-dark(#f4ecdb,#1c1611);--card:light-dark(#fffaf0,#272019);--ink:light-dark(#3a2c20,#f1e6d2);--soft:light-dark(#6b5640,#c9b89b);
+--line:light-dark(#d6c6a8,#4a3d2f);--wine:light-dark(#8f1a33,#e0738a);--wineFill:#8f1a33;--teal:light-dark(#0b7a72,#5cc7bb);--tealFill:light-dark(#0b7a72,#0e8c83);
+--dot:light-dark(rgba(107,86,64,.16),rgba(241,230,210,.07));--chip:light-dark(#e3efe9,#17332f)}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip;
+background-image:radial-gradient(var(--dot) 1px,transparent 1.3px);background-size:16px 16px}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,76px);line-height:1}
+h2{font-size:clamp(32px,4.6vw,50px);line-height:1.05}
+h1 em,h2 em{color:var(--wine)}
+p{margin:0}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 max(5vw,20px)}
+.band{position:relative;overflow-x:clip;padding:clamp(56px,9vw,120px) 0}
+.kick{font-weight:600;font-size:14px;letter-spacing:.04em;color:var(--teal);margin-bottom:14px}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:60ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;border:0;font:600 16px Literata,serif;cursor:pointer;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.chip:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.b-wine{background:var(--wineFill);color:#fff}.b-teal{background:var(--tealFill);color:#fff}
+.b-line{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.hand{font:500 26px/1 Caveat,cursive;color:var(--soft)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.rv.on{opacity:1;transform:none}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo-s{height:38px;padding:4px 8px;border-radius:10px;background:light-dark(transparent,#f4ecdb)}
+nav{display:flex;gap:22px;font-size:15px}
+nav a{text-decoration:none;color:var(--soft)}nav a:hover{color:var(--ink)}
+@media(max-width:860px){nav{display:none}}
+.hero{text-align:center;padding-top:clamp(36px,6vw,72px)}
+.hero-pic{position:relative;height:clamp(130px,19vw,210px);margin:0 auto 26px;max-width:760px}
+.hero-pic .logo-b{position:relative;z-index:2;height:100%;width:auto;max-width:92%;object-fit:contain;padding:clamp(10px,2vw,22px);border-radius:28px;background:light-dark(transparent,#f4ecdb);animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-1deg)}}
+.hero .lead{margin:22px auto 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+.pillars{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.pill{border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px;background:var(--card)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.story p+p{margin-top:16px}
+.story-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+@media(max-width:820px){.story-top{grid-template-columns:minmax(0,1fr)}}
+.postcard{margin:0;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:26px 28px 22px;transform:rotate(-2deg);position:relative;box-shadow:0 18px 40px -24px rgba(58,44,32,.45)}
+.postcard blockquote{margin:0;font:italic 400 clamp(22px,2.4vw,28px)/1.25 Fraunces,serif;color:var(--wine)}
+.postcard figcaption{font:500 24px Caveat,cursive;color:var(--soft);margin-top:12px}
+.route{list-style:none;padding:0;margin:56px 0 34px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;position:relative}
+.route::before{content:"";position:absolute;left:30px;right:30px;top:29px;border-top:3px dashed var(--line);transform-origin:left;transform:scaleX(0);transition:transform 1.8s ease}
+.route.on::before{transform:scaleX(1)}
+.stop{position:relative}
+.stamp{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:50%;background:var(--bg);border:2.5px solid var(--teal);color:var(--teal);font:400 28px Fraunces,serif;margin-bottom:16px;box-shadow:0 0 0 6px var(--bg)}
+.stop:nth-child(3) .stamp{border-color:var(--wine);color:var(--wine)}
+.stop h3{font-size:26px;margin-bottom:8px}.stop p{font-size:15.5px;color:var(--soft)}
+@media(max-width:820px){.route{grid-template-columns:minmax(0,1fr);gap:28px}.route::before{left:29px;right:auto;top:30px;bottom:30px;border-top:0;border-left:3px dashed var(--line);transform-origin:top;transform:scaleY(0)}.route.on::before{transform:scaleY(1)}.stop{padding-left:84px}.stamp{position:absolute;left:0;top:-6px}}
+.tint{background:light-dark(#ebe0c8,#241d16)}
+.pull{margin-top:28px;font:italic 400 clamp(24px,2.6vw,32px)/1.25 Fraunces,serif;color:var(--wine)}
+.pull span{display:block;font:500 24px Caveat,cursive;color:var(--soft);font-style:normal;margin-top:6px}
+.tk-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.tk-l{font:500 22px Caveat,cursive;color:var(--soft)}
+.tk-top .vaga{margin:0}
+.perf{position:relative;height:0;border-top:2px dashed var(--line);margin:20px -24px 4px}
+.perf::before,.perf::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.perf::before{left:-13px;clip-path:inset(0 0 0 50%)}.perf::after{right:-13px;clip-path:inset(0 50% 0 0)}
+.star .perf::before,.star .perf::after{border:2px solid var(--wine)}
+.quote{font:400 clamp(24px,2.6vw,32px)/1.25 Fraunces,serif;font-style:italic;color:var(--wine);border-left:3px solid var(--wine);padding-left:22px}
+.chatbox{position:relative;z-index:1;max-width:720px;margin:34px auto 0;background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.chat-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.av{width:42px;height:42px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line);position:relative}
+.av.black{background:#2a221d}.av.iris{background:conic-gradient(#8f1a33,#d4572a,#e0a62c,#5b9a3c,#0b7a72,#5b3a8c,#8f1a33)}.av.frizz{background:#e0a62c}
+.eye{width:11px;height:13px;border-radius:50%;background:#fffaf0;position:relative;animation:blink 4.2s infinite;transform-origin:center;display:block}
+.eye::after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:#1d1714;left:2.5px;top:4px}
+.av.iris .eye,.av.frizz .eye{box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.heads .av:nth-child(2) .eye{animation-delay:1.3s}.heads .av:nth-child(3) .eye{animation-delay:2.6s}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.12)}}
+.look .eye::after{animation:look 1.2s ease-in-out infinite}
+@keyframes look{0%,100%{transform:translateX(-2px)}50%{transform:translateX(2px)}}
+.heads{display:flex}.heads .av{width:34px;height:34px;gap:3px}.heads .av+.av{margin-left:-10px}.heads .eye{width:8px;height:10px}.heads .eye::after{width:4px;height:4px;left:2px;top:3px}
+.who{font:500 20px/1 Caveat,cursive;color:var(--soft);margin:4px 0 4px 52px}
+.msgs{padding:22px 18px 8px;min-height:340px;max-height:min(62vh,560px);overflow-y:auto;scroll-behavior:smooth}
+.m{display:flex;gap:10px;align-items:flex-end;margin-bottom:14px;animation:pop .45s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.m .t{max-width:min(82%,520px);padding:13px 16px;border-radius:20px;font-size:16px;line-height:1.5}
+.bot .t{background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:6px}
+.me{justify-content:flex-end}.me .t{background:var(--ink);color:var(--bg);border-bottom-right-radius:6px}
+.t a.inl{color:var(--teal);font-weight:600}
+.dots span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--soft);animation:dot 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{opacity:.25;transform:translateY(-3px)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 20px;border-top:1px solid var(--line)}
+.chip{min-height:44px;padding:9px 16px;border-radius:999px;border:1.5px solid var(--teal);background:transparent;color:var(--teal);font:600 15px Literata,serif;cursor:pointer}
+.chip:hover{background:var(--chip)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.stat b{display:block;font:400 clamp(34px,4.4vw,52px)/1 Fraunces,serif;letter-spacing:-.02em;margin-bottom:8px;white-space:nowrap}
+.stat span{font-size:15px;color:var(--soft)}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:22px}
+.aud .ph{border:0;background:none}.aud .ph .av{width:72px;height:72px;gap:9px;border:0}.aud .ph .av .eye{width:16px;height:19px}.aud .ph .av .eye::after{width:8px;height:8px;left:4px;top:6px}
+.aud .ph.q{border:1.5px dashed var(--teal);color:var(--teal)}
+.aud .req{font-size:15px;color:var(--ink);margin-top:10px}.aud .req b{color:var(--teal)}.aud .plus{font-size:14px;color:var(--soft);margin-top:6px;font-style:italic}
+.aud .btn{min-height:40px;padding:8px 16px;font-size:15px;margin-top:14px}
+.howto{margin-top:18px;font-size:15px;color:var(--soft)}
+.person{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.ph{width:72px;height:72px;border-radius:50%;margin-bottom:12px;background:var(--bg);border:1.5px dashed var(--line);display:flex;align-items:center;justify-content:center;font:400 24px Fraunces,serif;color:var(--soft);overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover}
+.person h3{font-size:22px;margin-bottom:4px}
+.person .role{font:500 22px/1.1 Caveat,cursive;color:var(--teal)}
+.person p{font-size:15px;color:var(--soft);margin-top:8px}
+.sub{font:600 14px Literata,serif;letter-spacing:.04em;color:var(--soft);margin-top:46px}
+.cotas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+@media(max-width:900px){.cotas{grid-template-columns:minmax(0,1fr)}}
+.cota{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 24px;display:flex;flex-direction:column;transition:transform .25s}
+.cota:hover{transform:translateY(-4px)}
+.cota.star{border:2px solid var(--wine)}
+.cota h3{font-size:32px}
+.vaga{align-self:flex-start;font-weight:600;font-size:13px;padding:5px 11px;border-radius:999px;background:var(--chip);color:var(--teal);margin-bottom:14px}
+.star .vaga{background:var(--wineFill);color:#fff}
+.cota ul{list-style:none;padding:0;margin:8px 0 24px;flex:1}
+.cota li{padding:9px 0 9px 26px;border-top:1px dashed var(--line);position:relative;font-size:15.5px}
+.cota li::before{content:"";position:absolute;left:2px;top:17px;width:12px;height:12px;border-radius:50%;border:2.5px solid var(--teal)}
+.contact{text-align:center}
+.mailrow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:18px;font-size:16px;color:var(--soft)}
+.copy{min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Literata,serif;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:34px 0;font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+.lei{height:54px;background:#fff;border-radius:10px;padding:6px 10px}
+#thread{position:fixed;left:clamp(4px,1.4vw,18px);top:80px;bottom:16px;width:26px;z-index:5;pointer-events:none}
+@media(max-width:600px){#thread{width:11px;left:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.route::before{transform:none}}
+</style>
+</head>
+<body>
+<svg id="thread" viewBox="0 0 26 1000" preserveAspectRatio="none" aria-hidden="true">
+ <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#8f1a33"/><stop offset=".2" stop-color="#d4572a"/><stop offset=".38" stop-color="#e0a62c"/>
+  <stop offset=".56" stop-color="#5b9a3c"/><stop offset=".74" stop-color="#0b7a72"/><stop offset="1" stop-color="#5b3a8c"/></linearGradient></defs>
+ <path id="tp" d="M13 0 C 25 60, 1 120, 13 180 S 25 300, 13 360 S 1 480, 13 540 S 25 660, 13 720 S 1 840, 13 900 S 20 960, 13 1000" fill="none" stroke="url(#g)" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+</svg>
+
+<header><div class="wrap">
+ <a href="#topo" aria-label="Início"><img class="logo-s" src="logo.webp" alt="Nino e as memórias de um Viajante"></a>
+ <nav aria-label="Seções"><a href="#historia">A história</a><a href="#porque">Por que importa</a><a href="#conversa">Converse</a><a href="#impacto">Impacto</a><a href="#quem">Quem faz</a><a href="#cotas">Cotas</a></nav>
+ <a class="btn b-wine" style="min-height:42px;padding:8px 18px;font-size:15px" href="#contato">Fale com a gente</a>
+</div></header>
+
+<main id="topo">
+<section class="band hero"><div class="wrap">
+ <div class="hero-pic">
+    <img class="logo-b" src="logo.webp" alt="Nino e as memórias de um Viajante">
+ </div>
+ <p class="kick">Teatro musical para crianças e famílias · 2027</p>
+ <h1>Nino se trancou no banheiro. <em>A aventura estava lá dentro.</em></h1>
+ <p class="lead">Sem o boné que nunca tira, Nino decide que hoje não vai à escola. Só que da banheira surge um Viajante com uma mala cheia de memórias, e o dia mais difícil vira a maior aventura da vida dele. Um musical sobre autoestima, amizade e a coragem de ser quem se é.</p>
+ <div class="cta">
+  <a class="btn b-wine" href="#conversa">Conversar com o Nino →</a>
+  <a class="hand" href="#historia" style="text-decoration:none;padding:10px">ou siga o fio ↓</a>
+ </div>
+</div></section>
+
+<section class="band" id="historia">
+ <div class="wrap">
+  <div class="story-top">
+   <div class="rv">
+    <p class="kick">A história</p>
+    <h2>Um dia comum que vira <em>a maior viagem de todas.</em></h2>
+   </div>
+   <figure class="postcard rv"><blockquote>"Meu boné não é só um boné. É como se fosse um abraço que eu posso vestir."</blockquote><figcaption>Nino, na primeira cena</figcaption></figure>
+  </div>
+  <ol class="route" id="beats"></ol>
+  <div class="pillars rv"><span class="pill">Canções originais</span><span class="pill">Autoestima</span><span class="pill">Amizade</span><span class="pill">Combate ao bullying</span><span class="pill">Imaginação</span></div>
+ </div>
+</section>
+
+<section class="band tint" id="porque">
+ <div class="wrap two">
+  <div class="rv">
+   <p class="kick">Por que o Nino importa</p>
+   <h2>Toda criança já quis <em>esconder alguma coisa de si.</em></h2>
+  </div>
+  <div class="story rv">
+   <p>Uma piada na escola, um apelido, um olhar torto. Às vezes é o cabelo, às vezes é o corpo, o jeito de falar ou de ser. O Nino nasce dessa cena que quase toda família conhece.</p>
+   <p>Em vez de dar lição, o espetáculo transforma a dor em aventura, com humor, música e fantasia. A criança se reconhece no Nino, ri com os amigos dele e sai do teatro com uma ideia simples: não é preciso se esconder para ser incrível.</p>
+   <p>Para as famílias, é um programa para fazer junto e conversar depois. Para as escolas, uma porta de entrada leve para falar de respeito e bullying em sala de aula.</p>
+   <p class="pull">"É bonito ser inteiro, é bonito ser quem sou."</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="conversa" style="padding-top:0">
+ <div class="wrap" style="text-align:center">
+  <p class="kick rv">Converse com o Nino</p>
+  <h2 class="rv">Pergunte o que quiser <em>sobre o espetáculo.</em></h2>
+  <div class="chatbox rv" style="text-align:left">
+   <div class="chat-head"><div class="heads" aria-hidden="true"><div class="av black"><i class="eye"></i><i class="eye"></i></div><div class="av iris"><i class="eye"></i><i class="eye"></i></div><div class="av frizz"><i class="eye"></i><i class="eye"></i></div></div><div><p style="font-weight:600">Coral de Fios</p><p style="font-size:14px;color:var(--teal)">responde sobre o Nino</p></div></div>
+   <div class="msgs" id="msgs" aria-live="polite"></div>
+   <div class="chips" id="chips"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="impacto">
+ <div class="wrap">
+  <p class="kick rv">Impacto</p>
+  <h2 class="rv" style="max-width:18ch">Cultura que chega a <em>quem mais precisa dela.</em></h2>
+  <div class="stats">
+   <div class="stat rv"><b data-n="16">0</b><span>apresentações</span></div>
+   <div class="stat rv"><b data-n="2400" data-p="+">0</b><span>pessoas impactadas presencialmente</span></div>
+   <div class="stat rv"><b data-n="100" data-s="%">0</b><span>das apresentações com acessibilidade</span></div>
+   <div class="stat rv"><b data-n="200" data-p="+" data-s=" mil">0</b><span>pessoas alcançadas no digital</span></div>
+  </div>
+  <div class="two" style="margin-top:44px">
+   <p class="lead rv"><b style="color:var(--ink)">Para quem:</b> crianças e adolescentes de 6 a 14 anos, famílias, educadores e escolas. E também pais e responsáveis de 25 a 45 anos e o público das redes do projeto.</p>
+   <p class="lead rv"><b style="color:var(--ink)">Para a sua marca:</b> uma ação cultural relevante, com ações educativas e acessibilidade, alinhada às agendas ESG e de responsabilidade social.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="quem" style="padding-top:0">
+ <div class="wrap">
+  <p class="kick rv">Quem faz</p>
+  <h2 class="rv">Uma equipe que <em>acredita no Nino.</em></h2>
+  <p class="sub rv">Elenco confirmado</p>
+  <div class="people" id="elenco"></div>
+  <p class="sub rv">Em audição · inscrições até 15/12</p>
+  <div class="people aud" id="audicao"></div>
+  <p class="howto rv">Para se inscrever: currículo artístico, vídeo de apresentação (até 1 min), vídeo de interpretação (até 2 min) e vídeo cantando (até 1 min). Vídeo ou fotos manipulando bonecos são um diferencial, quando fizer sentido para o papel.</p>
+  <p class="sub rv">Criação</p>
+  <div class="people" id="equipe"></div>
+ </div>
+</section>
+
+<section class="band" id="cotas" style="padding-top:0">
+ <div class="wrap">
+  <p class="kick rv">Aporte via Lei Rouanet</p>
+  <h2 class="rv">Embarque nessa <em>viagem com a gente.</em></h2>
+  <p class="lead rv" style="margin-top:14px">Cada cota tem as suas contrapartidas. Toque em "Saiba mais" e enviamos valores e o projeto completo por e-mail.</p>
+  <div class="cotas" id="cotaList"></div>
+ </div>
+</section>
+
+<section class="band contact" id="contato" style="padding-top:clamp(40px,6vw,80px)">
+ <div class="wrap" style="position:relative;z-index:1">
+  <h2 class="rv">Vamos <em>conversar?</em></h2>
+  <p class="lead rv" style="margin:16px auto 28px">Mandamos o projeto completo, com cotas, contrapartidas e cronograma. Em 20 minutos a gente apresenta tudo.</p>
+  <a class="btn b-teal rv" id="mainMail" href="#">✉ Quero receber o projeto completo</a>
+  <div class="mailrow rv"><span>ninoespetaculo@gmail.com</span><button class="copy" id="copyBtn" type="button">Copiar e-mail</button><a href="https://www.instagram.com/nino.viajante/" style="color:var(--teal);font-weight:600">@nino.viajante</a></div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+ <p>Projeto aprovado na Lei Rouanet · PRONAC 2612486 · Portaria nº 789, DOU de 18/11/2026</p>
+ <img class="lei" src="lei.webp" alt="Lei de Incentivo à Cultura, Lei Rouanet">
+</div></footer>
+
+<script>
+{
+const MAIL='ninoespetaculo@gmail.com';
+const mailto=(s,b)=>'mailto:'+MAIL+'?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b);
+const BASE='Olá! Quero receber o projeto completo do espetáculo Nino e as memórias de um Viajante.\n\nNome:\nEmpresa:\nTelefone:\n';
+
+const elenco=[
+ ['Bruna Mascarenhas','Julia','De "Sintonia" e "Brasil 70" (Netflix), anunciada na próxima novela das dez da Globo.'],
+ ['Larissa Cintra','Iris','Atriz, dramaturga e mestre em Artes Cênicas.'],
+ ['Clara Paixão','Vanda, mãe do Nino','Atriz de teatro, cinema e TV, com trabalhos na TV Globo.'],
+ ['Jefferson Reis','Viajante','']];
+const equipe=[
+ ['Lucas Rocha','Dramaturgia e direção geral',''],
+ ['Wagner Marinho','Concepção, dramaturgia e direção criativa',''],
+ ['Flávio Iannuzzi','Direção musical',''],['Laura Moraes','Direção de movimento',''],['Larissa Carmo','Figurino','']];
+const beats=[
+ ['O boné','Nino não sai de casa sem o boné que o pai guardava na mochila. No dia da prova, a mãe resolve lavar o boné.'],
+ ['O banheiro','Sem boné, Nino se tranca no banheiro com um plano radical. Da banheira surge o Viajante: historiador, agente ultrassecreto e dono de uma mala cheia de memórias.'],
+ ['O Coral de Fios','Os amigos Julia e Chico entram na aventura. De um fio de cabelo de cada um nascem Black, Iris e Frizz, criaturas mágicas que cantam, brincam e carregam a história de muita gente.']];
+document.getElementById('beats').innerHTML=beats.map((b,i)=>`<li class="stop rv" style="transition-delay:${i*.12}s"><span class="stamp">${i+1}</span><h3>${b[0]}</h3><p>${b[1]}</p></li>`).join('');
+const ini=n=>n.split(' ').filter((w,i,a)=>i===0||i===a.length-1).map(w=>w[0]).join('');
+const FOTO={'Bruna Mascarenhas':'bruna','Larissa Cintra':'larissa-cintra','Clara Paixão':'clara','Lucas Rocha':'lucas','Wagner Marinho':'wagner','Flávio Iannuzzi':'flavio','Laura Moraes':'laura','Larissa Carmo':'larissa-carmo','Jefferson Reis':'jefferson'};
+const card=p=>`<div class="person rv"><div class="ph"${FOTO[p[0]]?' style="border:0;background:none"':''}>${FOTO[p[0]]?`<img src="${FOTO[p[0]]}.webp" alt="Foto de ${p[0]}" loading="lazy" width="72" height="72">`:ini(p[0])}</div><h3>${p[0]}</h3><p class="role">${p[1]}</p>${p[2]?`<p>${p[2]}</p>`:''}</div>`;
+document.getElementById('elenco').innerHTML=elenco.map(card).join('');
+document.getElementById('equipe').innerHTML=equipe.map(card).join('');
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLScfwmT6UC4qcHoDpARhT8hmpIzPHMd8vuOWPq30OFMbtuHYfw/viewform';
+const aud=[
+ ['Nino','o menino do boné','','Ator negro, com cabelo afro black, aparência jovem e experiência com canto. De 18 a 30 anos, para viver um menino de 10 a 13.',''],
+ ['Chico','o atrapalhado','','Homem de qualquer etnia, com cabelo médio, aparência jovem e experiência com canto. De 18 a 30 anos, para viver um menino de 10 a 13.',''],
+ ['Black','do Coral de Fios · heim!','black','Qualquer gênero, com cabelo afro black, boa expressividade corporal e experiência com canto.','Saber manipular bonecos é um diferencial.'],
+ ['Frizz','do Coral de Fios · ué!','frizz','Qualquer gênero e etnia, com boa expressividade corporal e experiência com canto.','Saber manipular bonecos é um diferencial.']];
+document.getElementById('audicao').innerHTML=aud.map(a=>`<div class="person rv"><div class="ph${a[2]?'':' q'}" aria-hidden="true">${a[2]?`<div class="av ${a[2]}"><i class="eye"></i><i class="eye"></i></div>`:'?'}</div><h3>${a[0]}</h3><p class="role">${a[1]}</p><p class="req"><b>Procuramos:</b> ${a[3]}</p>${a[4]?`<p class="plus">${a[4]}</p>`:''}<a class="btn b-wine" href="${FORM}" target="_blank" rel="noopener">Quero fazer audição →</a></div>`).join('');
+
+
+const cotas=[
+ {n:'Viajante',v:'1 vaga',star:1,c:['Marca em destaque em todos os materiais: vídeos, banners, painéis e peças digitais','Possibilidade de sampling e trailer de marca antes do espetáculo','Vídeo especial de agradecimento do elenco','Menção especial ao final de todas as sessões','6 pares de ingressos por apresentação','Relatório de impacto social e cultural','Registro fotográfico profissional para uso institucional']},
+ {n:'Fios',v:'2 vagas',c:['Marca em destaque secundário','Presença em todas as peças de comunicação','Trailer de marca antes do espetáculo','Menção especial ao final de todas as sessões','3 pares de ingressos por apresentação','Inserção no relatório de resultados','Registro fotográfico profissional para uso institucional']},
+ {n:'Amizade',v:'3 vagas',c:['Presença em todas as peças de comunicação','Menção especial ao final de todas as sessões','2 pares de ingressos por apresentação','Inserção no relatório de resultados']}];
+document.getElementById('cotaList').innerHTML=cotas.map(k=>`<article class="cota rv${k.star?' star':''}"><div class="tk-top"><span class="tk-l">Passagem</span><span class="vaga">${k.v}</span></div><h3>Cota ${k.n}</h3><div class="perf" aria-hidden="true"></div><ul>${k.c.map(i=>`<li>${i}</li>`).join('')}</ul><a class="btn ${k.star?'b-wine':'b-line'}" href="${mailto('Cota '+k.n+' | Nino e as memórias de um Viajante',BASE.replace('o projeto completo','os detalhes da Cota '+k.n))}">Saiba mais →</a></article>`).join('');
+document.getElementById('mainMail').href=mailto('Projeto completo | Nino e as memórias de um Viajante',BASE);
+
+const copyBtn=document.getElementById('copyBtn');
+copyBtn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(MAIL);copyBtn.textContent='E-mail copiado'}catch(e){copyBtn.textContent=MAIL}setTimeout(()=>copyBtn.textContent='Copiar e-mail',2500)});
+
+const go=id=>`<a class="inl" href="#${id}">`;
+const QA=[
+ ['Do que fala o espetáculo?',`Do Nino, um menino que não sai de casa sem o boné porque riram do cabelo dele na escola. Num dia em que o boné some, ele se tranca no banheiro e vive uma aventura com um Viajante, os amigos e o Coral de Fios até descobrir que não precisa se esconder para ser incrível. ${go('historia')}Ler a história</a>`,'black'],
+ ['Tem música?',`Ué, claro! São canções originais que acompanham cada momento da viagem, com direção musical de Flávio Iannuzzi.`,'frizz'],
+ ['Para quem é?',`Para crianças e adolescentes de 6 a 14 anos, famílias, educadores e escolas. É um programa para a família fazer junto e uma ótima porta de entrada para falar de respeito na escola. Todas as apresentações têm acessibilidade.`,'iris'],
+ ['Onde e quando?',`Em 2027, com 16 apresentações em São Paulo e no Rio de Janeiro, além de ações educativas.`,'frizz'],
+ ['Como minha empresa entra?',`Pela Lei Rouanet. O projeto está aprovado (PRONAC 2612486). Empresas tributadas pelo lucro real podem abater o valor do patrocínio do Imposto de Renda devido, até 4% do imposto. ${go('cotas')}Ver as cotas</a>`,'iris'],
+ ['Quem está no elenco?',`Bruna Mascarenhas, de "Sintonia", vive a Julia. Larissa Cintra é a Iris, Clara Paixão é a Vanda, mãe do Nino, e Jefferson Reis é o Viajante. A direção geral é de Lucas Rocha e a direção criativa, de Wagner Marinho. ${go('quem')}Conhecer a equipe</a>`,'black'],
+ ['Quais são as cotas?',`São três: Viajante, Fios e Amizade, cada uma com as suas contrapartidas. ${go('cotas')}Ver as contrapartidas</a>`,'frizz'],
+ ['Quero falar com a equipe',`Que bom! Escreva para ninoespetaculo@gmail.com ou <a class="inl" href="${mailto('Projeto completo | Nino e as memórias de um Viajante',BASE)}">abra um e-mail já preenchido</a>. A gente responde rapidinho.`,'iris']];
+const msgs=document.getElementById('msgs'),chips=document.getElementById('chips');
+let asked=new Set(),busy=false,started=false;
+const face=w=>`<div class="av ${w}" aria-hidden="true"><i class="eye"></i><i class="eye"></i></div>`;
+const NAME={black:'Black',iris:'Iris',frizz:'Frizz'};
+const add=(cls,html,w,lbl)=>{if(lbl){const n=document.createElement('p');n.className='who';n.textContent=NAME[w];msgs.appendChild(n)}const d=document.createElement('div');d.className='m '+cls;d.innerHTML=(cls==='bot'?face(w||'iris'):'')+'<div class="t">'+html+'</div>';msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const botSay=(html,w,cb)=>{const typing=add('bot','<span class="dots"><span></span><span></span><span></span></span>',w);typing.firstChild.classList.add('look');busy=true;
+ setTimeout(()=>{typing.remove();add('bot',html,w,true);busy=false;cb&&cb()},reduce?0:Math.min(1600,500+html.length*6))};
+const drawChips=()=>{chips.innerHTML=QA.map((q,i)=>asked.has(i)?'':`<button class="chip" type="button" data-i="${i}">${q[0]}</button>`).join('')||'<span style="color:var(--soft);font-size:15px;padding:10px 0">Ficou alguma dúvida? Fale com a gente pelo e-mail ninoespetaculo@gmail.com.</span>'};
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||busy)return;const i=+b.dataset.i;asked.add(i);add('me',QA[i][0]);drawChips();botSay(QA[i][1],QA[i][2])});
+const startChat=()=>{if(started)return;started=true;botSay('Ó, oi! A gente é o Coral de Fios: eu sou a Iris, e aqui comigo estão o Black e o Frizz. A gente conhece cada detalhe da viagem do Nino. Toque numa pergunta aqui embaixo.','iris',drawChips)};
+drawChips();
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('on');
+ if(t.dataset.n){const n=+t.dataset.n,p=t.dataset.p||'',s=t.dataset.s||'',t0=performance.now(),D=reduce?0:1400;
+  const f=now=>{const k=D?Math.min(1,(now-t0)/D):1,v=Math.round(n*(1-Math.pow(1-k,3)));t.textContent=p+v.toLocaleString('pt-BR')+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+ if(t.id==='msgs')startChat();io.unobserve(t)}),{threshold:.25});
+document.querySelectorAll('.rv,.route,[data-n],#msgs').forEach(el=>io.observe(el));
+new MutationObserver(()=>document.querySelectorAll('.rv:not(.on)').forEach(el=>io.observe(el))).observe(document.body,{childList:true,subtree:true});
+
+const tp=document.getElementById('tp'),L=tp.getTotalLength();
+tp.style.strokeDasharray=L;
+const thread=()=>{const h=document.documentElement,max=h.scrollHeight-innerHeight,k=max>0?Math.min(1,scrollY/max):1;tp.style.strokeDashoffset=L*(1-Math.max(.04,k))};
+addEventListener('scroll',thread,{passive:true});addEventListener('resize',thread);thread();
+}
+</script>
+</body>
+</html>
